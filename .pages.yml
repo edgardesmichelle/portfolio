@@ -1,0 +1,62 @@
+media:
+  input: Edgar Desmichelle/images
+  output: /images
+content:
+  - name: portfolio
+    type: file
+    path: Edgar Desmichelle/content.json
+    fields:
+      - name: colonnes1
+        type: object
+        list: true
+        fields:
+          - name: titre
+            type: string
+          - name: infos
+            type: text
+          - name: texte
+            type: text
+          - name: images
+            type: image
+            list: true
+      - name: colonnes2
+        type: object
+        list: true
+        fields:
+          - name: titre
+            type: string
+          - name: infos
+            type: text
+          - name: texte
+            type: text
+          - name: images
+            type: image
+            list: true
+      - name: infos
+        type: object
+        fields:
+          - name: nom
+            type: string
+          - name: metier
+            type: text
+          - name: email
+            type: string
+          - name: instagram
+            type: string
+          - name: linktree
+            type: string
+          - name: bio
+            type: text
+          - name: sections
+            type: object
+            list: true
+            fields:
+              - name: titre
+                type: string
+              - name: entrees
+                type: text
+                list: true
+          - name: mise_a_jour
+            type: string
+          - name: mentions_legales
+            type: text
