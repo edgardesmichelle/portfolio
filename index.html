@@ -20,6 +20,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 p{margin:0 0 1.3em}
 [hidden]{display:none!important}
 html.book{scroll-snap-type:y mandatory}
+html.book.zoomed{scroll-snap-type:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -75,7 +76,7 @@ main{padding-top:var(--bar)}
 .cover .tx p:last-child{margin:0}
 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:100%;justify-content:center}
 figure img,figure video{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) - 76px);width:auto;height:auto;background:var(--ph);min-height:0}
-figure img{cursor:pointer}
+@media (hover:hover){figure img{cursor:pointer}}
 figcaption{display:flex;justify-content:space-between;gap:16px;width:100%;max-width:1200px;font-size:13px;color:var(--mute)}
 figcaption .lg{text-align:right}
 figcaption button{color:var(--ink)}
@@ -92,6 +93,7 @@ figcaption button{color:var(--ink)}
   .intro{display:block;margin-bottom:16px}
   .intro .k{color:var(--mute);margin-bottom:10px}
   .intro h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:inherit;margin:0 0 12px}
+  .intro .tx{border-top:1px solid var(--rule);padding-top:10px}
   .intro .tx p{margin:0 0 .6em}
   .first figure{flex:1;min-height:0;height:auto;justify-content:center}
 }
@@ -211,10 +213,10 @@ function fit(){
     m.style.maxHeight = Math.max(140, Math.floor(avail)) + 'px';
   });
 }
-let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 120); });
+let fitT; addEventListener('resize', () => { if (zoomed()) return; clearTimeout(fitT); fitT = setTimeout(fit, 120); });
 
 main.addEventListener('click', e => {
-  if (e.target.closest('[data-next]')) { step(1); return; }
+  if (e.target.closest('[data-next]')) { if (mouse && !zoomed()) step(1); return; }
   const b = e.target.closest('.snd');
   if (b) {
     const v = b.closest('figure').querySelector('video');
@@ -238,8 +240,15 @@ function go(i){
 }
 function step(d){ go(current() + d); }
 
+// Zoom : on laisse le navigateur zoomer, et on suspend le passage automatique d'une photo à l'autre
+const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const vv = window.visualViewport;
+const zoomed = () => !!vv && vv.scale > 1.02;
+if (vv) vv.addEventListener('resize', () => html.classList.toggle('zoomed', zoomed()));
+
 let wheelLock = false, wheelQuiet;
 addEventListener('wheel', e => {
+  if (e.ctrlKey || e.metaKey || zoomed()) return;
   if (!html.classList.contains('book') || $('#p-info').classList.contains('open')) return;
   e.preventDefault();
   clearTimeout(wheelQuiet);
@@ -251,7 +260,7 @@ addEventListener('wheel', e => {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if ($('#p-info').classList.contains('open')) toggleInfo(false); else if (location.hash) location.hash = ''; return; }
-  if (!html.classList.contains('book')) return;
+  if (!html.classList.contains('book') || zoomed()) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
   if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
