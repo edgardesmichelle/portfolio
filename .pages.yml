@@ -2,16 +2,16 @@ media:
   input: images
   output: /images
   rename: safe
-  maxsize: 3MB
+  maxsize: 30MB
 content:
 - name: site
   label: Mon site
   type: file
   path: content.json
   fields:
-  - name: colonne1
-    label: Colonne 1
-    description: Les projets de la colonne 1, dans l'ordre d'affichage. Glisse-les pour changer l'ordre.
+  - name: series
+    label: Séries
+    description: Les séries du sommaire, dans l'ordre d'affichage. Glisse-les pour changer l'ordre.
     type: object
     list: true
     fields:
@@ -25,11 +25,11 @@ content:
       type: text
     - name: texte
       label: Texte
-      description: Deux ou trois lignes sur le projet.
+      description: Deux ou trois lignes sur la série. Laisse une ligne vide entre deux paragraphes.
       type: text
     - name: images
       label: Images
-      description: La première image est celle qui s'affiche en grand et dans l'index. Glisse les images pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté.
+      description: Une image par page, dans cet ordre. Glisse-les pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté, moins de 1 Mo.
       type: image
       options:
         multiple: true
@@ -39,36 +39,14 @@ content:
         - png
         - webp
         - svg
-  - name: colonne2
-    label: Colonne 2
-    description: Les projets de la colonne 2, dans l'ordre d'affichage.
-    type: object
-    list: true
-    fields:
-    - name: titre
-      label: Titre
-      type: string
-      required: true
-    - name: infos
-      label: Infos
-      description: Une info par ligne (procédé, lieu, année).
-      type: text
-    - name: texte
-      label: Texte
-      description: Deux ou trois lignes sur le projet.
-      type: text
-    - name: images
-      label: Images
-      description: La première image est celle qui s'affiche en grand et dans l'index. Glisse les images pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté.
-      type: image
+    - name: video
+      label: Vidéo
+      description: Facultatif. MP4 (H.264), moins de 20 Mo. Elle s'affiche après les images.
+      type: file
       options:
-        multiple: true
         extensions:
-        - jpg
-        - jpeg
-        - png
-        - webp
-        - svg
+        - mp4
+        - webm
   - name: infos
     label: Infos
     type: object
