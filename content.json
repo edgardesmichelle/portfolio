@@ -13,8 +13,7 @@
         "/images/exemple-06.svg",
         "/images/exemple-07.svg",
         "/images/exemple-08.svg"
-      ],
-      "video": ""
+      ]
     },
     {
       "titre": "To look with tenderness",
@@ -31,8 +30,7 @@
         "/images/exemple-01.svg",
         "/images/exemple-02.svg",
         "/images/exemple-03.svg"
-      ],
-      "video": ""
+      ]
     },
     {
       "titre": "Dans le bain",
@@ -49,8 +47,7 @@
         "/images/exemple-08.svg",
         "/images/exemple-09.svg",
         "/images/exemple-01.svg"
-      ],
-      "video": ""
+      ]
     },
     {
       "titre": "Fo deuk",
@@ -64,8 +61,7 @@
         "/images/exemple-03.svg",
         "/images/exemple-02.svg",
         "/images/exemple-01.svg"
-      ],
-      "video": ""
+      ]
     },
     {
       "titre": "Sketches",
@@ -84,14 +80,12 @@
         "/images/exemple-01.svg",
         "/images/exemple-02.svg",
         "/images/exemple-03.svg"
-      ],
-      "video": ""
+      ]
     },
     {
       "titre": "Day at the office",
       "infos": "Vidéo verticale\nLieu\nAnnée",
       "texte": "Deux ou trois lignes sur la vidéo.",
-      "images": [],
       "video": "/images/exemple-video.mp4"
     }
   ],
@@ -100,7 +94,7 @@
     "metier": "Photographe\nParis",
     "email": "edgar.desmichelle21@gmail.com",
     "instagram": "https://instagram.com/edgardesmichelle",
-    "bio": "Photographe basé à Paris. Je travaille en argentique et en numérique, entre séries personnelles et portraits, avec un goût pour les procédés artisanaux, du choix de la pellicule à la numérisation.\n\ntest un deux un trois",
+    "bio": "Photographe basé à Paris. Je travaille en argentique et en numérique, entre séries personnelles et portraits, avec un goût pour les procédés artisanaux, du choix de la pellicule à la numérisation.\n\ntest un deux un quatre",
     "sections": [
       {
         "titre": "Publications",
