@@ -4,19 +4,32 @@
       "titre": "Série I",
       "infos": "Argentique, 35 mm\nParis\n2025",
       "texte": "Deux lignes sur le sujet de la série, sa démarche et ce qui la relie au reste du travail.",
-      "images": ["/images/exemple-01.svg", "/images/exemple-02.svg", "/images/exemple-03.svg", "/images/exemple-04.svg"]
+      "images": [
+        "/images/exemple-01.svg",
+        "/images/exemple-02.svg",
+        "/images/exemple-03.svg",
+        "/images/exemple-04.svg"
+      ]
     },
     {
       "titre": "Série II",
       "infos": "Argentique, moyen format\nLieu\n2024",
       "texte": "Deux lignes sur le sujet de la série, sa démarche et ce qui la relie au reste du travail.",
-      "images": ["/images/exemple-05.svg", "/images/exemple-06.svg", "/images/exemple-05.svg"]
+      "images": [
+        "/images/exemple-05.svg",
+        "/images/exemple-06.svg",
+        "/images/exemple-05.svg"
+      ]
     },
     {
       "titre": "Série III",
       "infos": "Numérique\nLieu\n2026",
       "texte": "Deux lignes sur le sujet de la série, sa démarche et ce qui la relie au reste du travail.",
-      "images": ["/images/exemple-07.svg", "/images/exemple-02.svg", "/images/exemple-06.svg"]
+      "images": [
+        "/images/exemple-07.svg",
+        "/images/exemple-02.svg",
+        "/images/exemple-06.svg"
+      ]
     }
   ],
   "colonne2": [
@@ -24,13 +37,22 @@
       "titre": "Portraits",
       "infos": "Numérique et argentique\n2023 – 2026",
       "texte": "Une sélection resserrée de portraits, posés ou pris sur le vif.",
-      "images": ["/images/exemple-08.svg", "/images/exemple-09.svg", "/images/exemple-04.svg", "/images/exemple-01.svg"]
+      "images": [
+        "/images/exemple-08.svg",
+        "/images/exemple-09.svg",
+        "/images/exemple-04.svg",
+        "/images/exemple-01.svg"
+      ]
     },
     {
       "titre": "Dans le Bain",
       "infos": "Backstages du podcast\nde Roxane Moreau\n2025 – 2026",
       "texte": "Les photographes invités, pendant et autour des enregistrements.",
-      "images": ["/images/exemple-03.svg", "/images/exemple-02.svg", "/images/exemple-08.svg"]
+      "images": [
+        "/images/exemple-03.svg",
+        "/images/exemple-02.svg",
+        "/images/exemple-08.svg"
+      ]
     }
   ],
   "infos": {
@@ -38,20 +60,26 @@
     "metier": "Photographe\nParis",
     "email": "edgar.desmichelle21@gmail.com",
     "instagram": "https://instagram.com/edgardesmichelle",
-    "linktree": "",
-    "bio": "Photographe basé à Paris. Je travaille en argentique et en numérique, entre séries personnelles et portraits, avec un goût pour les procédés artisanaux, du choix de la pellicule à la numérisation.\n\nDisponible pour des missions d'assistanat en studio et en extérieur.",
+    "bio": "Photographe basé à Paris. Je travaille en argentique et en numérique, entre séries personnelles et portraits, avec un goût pour les procédés artisanaux, du choix de la pellicule à la numérisation.\n\ntest un deux un deux",
     "sections": [
       {
         "titre": "Publications",
-        "entrees": ["Dans le Bain\nPodcast de Roxane Moreau\nPhotographies backstage\n2025 – 2026"]
+        "entrees": [
+          "Dans le Bain\nPodcast de Roxane Moreau\nPhotographies backstage\n2025 – 2026"
+        ]
       },
       {
         "titre": "Pratique",
-        "entrees": ["Argentique 35 mm et moyen format\nNumérisation des négatifs\nLumière naturelle et flash", "Lightroom, Photoshop"]
+        "entrees": [
+          "Argentique 35 mm et moyen format\nNumérisation des négatifs\nLumière naturelle et flash",
+          "Lightroom, Photoshop"
+        ]
       },
       {
         "titre": "Formation",
-        "entrees": ["IIM\nMaster, direction artistique\n2026"]
+        "entrees": [
+          "IIM\nMaster, direction artistique\n2026"
+        ]
       }
     ],
     "mise_a_jour": "16.12.26",
