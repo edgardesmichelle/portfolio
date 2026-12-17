@@ -1,62 +1,118 @@
 media:
-  input: Edgar Desmichelle/images
+  input: images
   output: /images
+  rename: safe
+  maxsize: 3MB
 content:
-  - name: portfolio
-    type: file
-    path: Edgar Desmichelle/content.json
+- name: site
+  label: Mon site
+  type: file
+  path: content.json
+  fields:
+  - name: colonne1
+    label: Colonne 1
+    description: Les projets de la colonne 1, dans l'ordre d'affichage. Glisse-les pour changer l'ordre.
+    type: object
+    list: true
     fields:
-      - name: colonnes1
-        type: object
+    - name: titre
+      label: Titre
+      type: string
+      required: true
+    - name: infos
+      label: Infos
+      description: Une info par ligne (procédé, lieu, année).
+      type: text
+    - name: texte
+      label: Texte
+      description: Deux ou trois lignes sur le projet.
+      type: text
+    - name: images
+      label: Images
+      description: La première image est celle qui s'affiche en grand et dans l'index. Glisse les images pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté.
+      type: image
+      options:
+        multiple: true
+        extensions:
+        - jpg
+        - jpeg
+        - png
+        - webp
+        - svg
+  - name: colonne2
+    label: Colonne 2
+    description: Les projets de la colonne 2, dans l'ordre d'affichage.
+    type: object
+    list: true
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+      required: true
+    - name: infos
+      label: Infos
+      description: Une info par ligne (procédé, lieu, année).
+      type: text
+    - name: texte
+      label: Texte
+      description: Deux ou trois lignes sur le projet.
+      type: text
+    - name: images
+      label: Images
+      description: La première image est celle qui s'affiche en grand et dans l'index. Glisse les images pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté.
+      type: image
+      options:
+        multiple: true
+        extensions:
+        - jpg
+        - jpeg
+        - png
+        - webp
+        - svg
+  - name: infos
+    label: Infos
+    type: object
+    fields:
+    - name: nom
+      label: Nom
+      type: string
+    - name: metier
+      label: Métier et ville
+      description: Une info par ligne.
+      type: text
+    - name: email
+      label: Email
+      type: string
+    - name: instagram
+      label: Lien Instagram
+      type: string
+    - name: linktree
+      label: Lien Linktree
+      description: Laisse vide pour masquer le lien.
+      type: string
+    - name: bio
+      label: Bio
+      description: Laisse une ligne vide entre deux paragraphes.
+      type: text
+    - name: sections
+      label: Sections
+      description: Publications, pratique, formation…
+      type: object
+      list: true
+      fields:
+      - name: titre
+        label: Titre de la section
+        type: string
+      - name: entrees
+        label: Entrées
+        description: Une entrée par bloc, une info par ligne.
+        type: text
         list: true
-        fields:
-          - name: titre
-            type: string
-          - name: infos
-            type: text
-          - name: texte
-            type: text
-          - name: images
-            type: image
-            list: true
-      - name: colonnes2
-        type: object
-        list: true
-        fields:
-          - name: titre
-            type: string
-          - name: infos
-            type: text
-          - name: texte
-            type: text
-          - name: images
-            type: image
-            list: true
-      - name: infos
-        type: object
-        fields:
-          - name: nom
-            type: string
-          - name: metier
-            type: text
-          - name: email
-            type: string
-          - name: instagram
-            type: string
-          - name: linktree
-            type: string
-          - name: bio
-            type: text
-          - name: sections
-            type: object
-            list: true
-            fields:
-              - name: titre
-                type: string
-              - name: entrees
-                type: text
-                list: true
-          - name: mise_a_jour
-            type: string
-          - name: mentions_legales
-            type: text
+    - name: mise_a_jour
+      label: Date de mise à jour
+      description: 'Format : 16.12.26'
+      type: string
+    - name: mentions_legales
+      label: Mentions légales
+      description: Laisse une ligne vide entre deux paragraphes.
+      type: text
