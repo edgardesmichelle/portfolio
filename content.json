@@ -2,122 +2,318 @@
   "series": [
     {
       "titre": "Dive straight into Shichahai (all you need to do is breathe)",
-      "infos": "Argentique, 35 mm\nPékin\n2026",
+      "titre_en": "",
       "texte": "Deux ou trois lignes sur la série.",
-      "images": [
-        "/images/dsc04156.jpg",
-        "/images/dsc04339.jpg",
-        "/images/dsc04340.jpg",
-        "/images/dsc04157.jpg",
-        "/images/dsc04333.jpg",
-        "/images/dsc04288.jpg",
-        "/images/dsc04233.jpg",
-        "/images/dsc04434.jpg"
-      ]
+      "texte_en": "Two or three lines about the series.",
+      "photos": [
+        {
+          "image": "/images/dsc04156.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04339.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04340.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04157.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04333.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04288.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04233.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        },
+        {
+          "image": "/images/dsc04434.jpg",
+          "legende": "Argentique, 35 mm, Pékin, 2026",
+          "legende_en": "Film, 35 mm, Beijing, 2026"
+        }
+      ],
+      "video": "",
+      "video_legende": "",
+      "video_legende_en": ""
     },
     {
       "titre": "To look with tenderness",
-      "infos": "Argentique, 35mm / Numérique, iPhone\nFrance, Chine\n2026",
+      "titre_en": "",
       "texte": "Deux ou trois lignes sur la série.",
-      "images": [
-        "/images/img-4801-3.jpg",
-        "/images/dsc04323.jpg",
-        "/images/dsc04328.jpg",
-        "/images/dsc04415.jpg",
-        "/images/dsc04075.jpg",
-        "/images/img-4876-2.jpg",
-        "/images/img-4820-3.jpg"
-      ]
+      "texte_en": "Two or three lines about the series.",
+      "photos": [
+        {
+          "image": "/images/img-4801-3.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        },
+        {
+          "image": "/images/dsc04323.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        },
+        {
+          "image": "/images/dsc04328.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        },
+        {
+          "image": "/images/dsc04415.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        },
+        {
+          "image": "/images/dsc04075.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        },
+        {
+          "image": "/images/img-4876-2.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        },
+        {
+          "image": "/images/img-4820-3.jpg",
+          "legende": "Argentique, 35mm / Numérique, iPhone, France, Chine, 2026",
+          "legende_en": "Film, 35mm / Digital, iPhone, France, China, 2026"
+        }
+      ],
+      "video": "",
+      "video_legende": "",
+      "video_legende_en": ""
     },
     {
       "titre": "Dans le bain",
-      "infos": "Backstages du podcast\nde Roxane Moreau\n2025 – 2026",
+      "titre_en": "",
       "texte": "Deux ou trois lignes sur la série.",
-      "images": [
-        "/images/img-3629-2.jpg",
-        "/images/img-3337-2.jpg",
-        "/images/img-3344-2.jpg",
-        "/images/img-3591-2.jpg",
-        "/images/img-3330-3.jpg",
-        "/images/img-3644.jpg",
-        "/images/img-3646-2.jpg",
-        "/images/img-3648-2.jpg",
-        "/images/img-3649-2.jpg",
-        "/images/img-4252.jpg",
-        "/images/img-4264.jpg",
-        "/images/img-4265.jpg",
-        "/images/img-4785.jpg",
-        "/images/img-4254-2.jpg"
-      ]
+      "texte_en": "Two or three lines about the series.",
+      "photos": [
+        {
+          "image": "/images/img-3629-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3337-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3344-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3591-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3330-3.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3644.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3646-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3648-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-3649-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-4252.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-4264.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-4265.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-4785.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        },
+        {
+          "image": "/images/img-4254-2.jpg",
+          "legende": "Backstages du podcast de Roxane Moreau, 2025 – 2026",
+          "legende_en": "Behind the scenes of Roxane Moreau's podcast, 2025 – 2026"
+        }
+      ],
+      "video": "",
+      "video_legende": "",
+      "video_legende_en": ""
     },
     {
       "titre": "Fo deuk",
-      "infos": "Numérique\nSénégal\n2024",
+      "titre_en": "",
       "texte": "Deux ou trois lignes sur la série.",
-      "images": [
-        "/images/dscf4724-2.jpg",
-        "/images/dscf3935.jpg",
-        "/images/dscf3774-2.jpg",
-        "/images/dscf3794.jpg",
-        "/images/dscf3994.jpg",
-        "/images/dscf4692.jpg",
-        "/images/dscf3710.jpg"
-      ]
+      "texte_en": "Two or three lines about the series.",
+      "photos": [
+        {
+          "image": "/images/dscf4724-2.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        },
+        {
+          "image": "/images/dscf3935.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        },
+        {
+          "image": "/images/dscf3774-2.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        },
+        {
+          "image": "/images/dscf3794.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        },
+        {
+          "image": "/images/dscf3994.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        },
+        {
+          "image": "/images/dscf4692.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        },
+        {
+          "image": "/images/dscf3710.jpg",
+          "legende": "Numérique, Sénégal, 2024",
+          "legende_en": "Digital, Senegal, 2024"
+        }
+      ],
+      "video": "",
+      "video_legende": "",
+      "video_legende_en": ""
     },
     {
-      "titre": "Sketches",
-      "infos": "Numérique et argentique\nAnnées",
+      "titre": "Recherches",
+      "titre_en": "Sketches",
       "texte": "Deux ou trois lignes sur la série.",
-      "images": [
-        "/images/exemple-01.svg",
-        "/images/exemple-02.svg",
-        "/images/exemple-03.svg",
-        "/images/exemple-04.svg",
-        "/images/exemple-05.svg",
-        "/images/exemple-06.svg",
-        "/images/exemple-07.svg",
-        "/images/exemple-08.svg",
-        "/images/exemple-09.svg",
-        "/images/exemple-01.svg",
-        "/images/exemple-02.svg",
-        "/images/exemple-03.svg"
-      ]
+      "texte_en": "Two or three lines about the series.",
+      "photos": [
+        {
+          "image": "/images/exemple-01.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-02.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-03.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-04.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-05.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-06.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-07.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-08.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-09.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-01.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-02.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        },
+        {
+          "image": "/images/exemple-03.svg",
+          "legende": "Numérique et argentique",
+          "legende_en": "Digital and film"
+        }
+      ],
+      "video": "",
+      "video_legende": "",
+      "video_legende_en": ""
     },
     {
       "titre": "Day at the office",
-      "infos": "Vidéo verticale\nLieu\nAnnée",
+      "titre_en": "",
       "texte": "Deux ou trois lignes sur la vidéo.",
-      "video": "/images/dayattheoffice.mp4"
+      "texte_en": "Two or three lines about the video.",
+      "photos": [],
+      "video": "/images/dayattheoffice.mp4",
+      "video_legende": "",
+      "video_legende_en": ""
     }
   ],
   "infos": {
     "nom": "Edgar Desmichelle",
-    "metier": "Photographe\nParis",
+    "bio": "Basé à Paris, je photographie essentiellement à l'argentique.\n\nJe m'intéresse autant au processus qu'à l'image finale : la plupart des photographies de ce site ont été numérisées par mes soins.",
+    "bio_en": "Based in Paris, I work mostly on film.\n\nI'm as interested in the process as in the final image: most of the photographs on this site were scanned by me.",
     "email": "edgar.desmichelle21@gmail.com",
-    "instagram": "https://instagram.com/edgardesmichelle",
-    "bio": "Photographe basé à Paris. Je travaille en argentique et en numérique, entre séries personnelles et portraits, avec un goût pour les procédés artisanaux, du choix de la pellicule à la numérisation.\n\ntest un deux un quatre",
-    "sections": [
-      {
-        "titre": "Publications",
-        "entrees": [
-          "Dans le Bain\nPodcast de Roxane Moreau\nPhotographies backstage\n2025 – 2026"
-        ]
-      },
-      {
-        "titre": "Pratique",
-        "entrees": [
-          "Argentique 35 mm et moyen format\nNumérisation des négatifs\nLumière naturelle et flash",
-          "Lightroom, Photoshop"
-        ]
-      },
-      {
-        "titre": "Formation",
-        "entrees": [
-          "IIM\nMaster, direction artistique\n2026"
-        ]
-      }
-    ],
-    "mise_a_jour": "16.12.26",
-    "mentions_legales": "Éditeur du site : Edgar Desmichelle, edgar.desmichelle21@gmail.com.\n\nHébergement : Netlify, Inc., San Francisco, États-Unis (netlify.com).\n\nToutes les photographies sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite."
+    "instagram": "edgardesmichelle",
+    "mise_a_jour": "17.12.26",
+    "mentions_legales": "Éditeur du site : Edgar Desmichelle, edgar.desmichelle21@gmail.com.\n\nHébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.\n\nToutes les photographies sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.",
+    "mentions_legales_en": "Publisher: Edgar Desmichelle, edgar.desmichelle21@gmail.com.\n\nHosting: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.\n\nAll photographs are the property of their author. Any reproduction without permission is prohibited."
   }
 }
