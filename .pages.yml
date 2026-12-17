@@ -2,7 +2,7 @@ media:
   input: images
   output: /images
   rename: safe
-  maxsize: 30MB
+  maxsize: 100MB
 content:
 - name: site
   label: Mon site
@@ -16,37 +16,60 @@ content:
     list: true
     fields:
     - name: titre
-      label: Titre
+      label: Titre (FR)
       type: string
       required: true
-    - name: infos
-      label: Infos
-      description: Une info par ligne (procédé, lieu, année).
-      type: text
+    - name: titre_en
+      label: Titre (EN)
+      type: string
+      description: Laisse vide si le titre est le même en anglais.
     - name: texte
-      label: Texte
-      description: Deux ou trois lignes sur la série. Laisse une ligne vide entre deux paragraphes.
+      label: Texte (FR)
       type: text
-    - name: images
-      label: Images
-      description: Une image par page, dans cet ordre. Glisse-les pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté, moins de 1 Mo.
-      type: image
-      options:
-        multiple: true
-        extensions:
-        - jpg
-        - jpeg
-        - png
-        - webp
-        - svg
+      description: Deux ou trois lignes sur la série, sous le titre.
+    - name: texte_en
+      label: Texte (EN)
+      type: text
+      description: Version anglaise. Laisse vide pour reprendre le français.
+    - name: photos
+      label: Photos
+      description: Une photo par page, dans cet ordre. Glisse-les pour changer l'ordre. JPG de 2 000 à 2 500 px sur le grand côté, moins de 1 Mo.
+      type: object
+      list: true
+      fields:
+      - name: image
+        label: Photo
+        type: image
+        options:
+          extensions:
+          - jpg
+          - jpeg
+          - png
+          - webp
+          - svg
+      - name: legende
+        label: Légende (FR)
+        type: string
+        description: 'Caractéristiques techniques de la photo, ex. : Argentique, 35 mm, Pékin, 2026'
+      - name: legende_en
+        label: Légende (EN)
+        type: string
+        description: Version anglaise. Laisse vide pour reprendre le français.
     - name: video
       label: Vidéo
-      description: Facultatif. MP4 (H.264), moins de 20 Mo. Elle s'affiche après les images.
       type: file
+      description: Facultatif. Elle s'affiche après les photos.
       options:
         extensions:
         - mp4
         - webm
+    - name: video_legende
+      label: Légende de la vidéo (FR)
+      type: string
+    - name: video_legende_en
+      label: Légende de la vidéo (EN)
+      type: string
+      description: Version anglaise. Laisse vide pour reprendre le français.
   - name: infos
     label: Infos
     type: object
@@ -54,43 +77,30 @@ content:
     - name: nom
       label: Nom
       type: string
-    - name: metier
-      label: Métier et ville
-      description: Une info par ligne.
+    - name: bio
+      label: Bio (FR)
       type: text
+      description: Laisse une ligne vide entre deux paragraphes.
+    - name: bio_en
+      label: Bio (EN)
+      type: text
+      description: Version anglaise. Laisse vide pour reprendre le français.
     - name: email
       label: Email
       type: string
     - name: instagram
-      label: Lien Instagram
+      label: Instagram
       type: string
-    - name: linktree
-      label: Lien Linktree
-      description: Laisse vide pour masquer le lien.
-      type: string
-    - name: bio
-      label: Bio
-      description: Laisse une ligne vide entre deux paragraphes.
-      type: text
-    - name: sections
-      label: Sections
-      description: Publications, pratique, formation…
-      type: object
-      list: true
-      fields:
-      - name: titre
-        label: Titre de la section
-        type: string
-      - name: entrees
-        label: Entrées
-        description: Une entrée par bloc, une info par ligne.
-        type: text
-        list: true
+      description: 'Ton nom d''utilisateur, sans @ (ex. : edgardesmichelle).'
     - name: mise_a_jour
       label: Date de mise à jour
-      description: 'Format : 16.12.26'
       type: string
+      description: 'Format : 17.12.26'
     - name: mentions_legales
-      label: Mentions légales
-      description: Laisse une ligne vide entre deux paragraphes.
+      label: Mentions légales (FR)
       type: text
+      description: Laisse une ligne vide entre deux paragraphes.
+    - name: mentions_legales_en
+      label: Mentions légales (EN)
+      type: text
+      description: Version anglaise. Laisse vide pour reprendre le français.
