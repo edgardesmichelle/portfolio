@@ -9,6 +9,7 @@
 <!-- Police : colle ici la ligne <link> de ton projet web Adobe Fonts (Neue Haas Grotesk). -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--rule:light-dark(#000,#fff);--ph:light-dark(#ececec,#1c1c1c);--mute:light-dark(#777,#888);--bar:44px;--pg:calc(100svh - var(--bar))}
+@supports (height:100dvh){:root{--pg:calc(100dvh - var(--bar))}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--bar)}
@@ -82,10 +83,17 @@ figcaption button{color:var(--ink)}
 .end div{width:100%;max-width:900px;border-top:1px solid var(--rule);padding-top:12px}
 .end .k{color:var(--mute);margin-bottom:14px}
 .end a.nx{display:block;font-size:clamp(28px,5vw,64px);line-height:1.05;letter-spacing:-.01em;margin-bottom:24px}
+.intro{display:none}
 @media (max-width:600px){
-  .cover{place-items:start;padding:28px 12px 20px}
-  .cover h1{margin-bottom:18px}
-  .pg{padding:12px 12px 12px}
+  .pg{padding:12px}
+  /* Sur téléphone : le titre et le texte au-dessus de la première photo, sur le même écran */
+  .cover{display:none}
+  .pg.first{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:20px}
+  .intro{display:block;margin-bottom:16px}
+  .intro .k{color:var(--mute);margin-bottom:10px}
+  .intro h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:inherit;margin:0 0 12px}
+  .intro .tx p{margin:0 0 .6em}
+  .first figure{flex:1;min-height:0;height:auto;justify-content:center}
 }
 </style>
 
@@ -169,7 +177,8 @@ function book(i){
       ${L(s, 'texte') ? `<div class="tx">${paras(L(s, 'texte'))}</div>` : ''}
     </div>
   </section>
-  ${ps.map((p, k) => `<section class="pg">
+  ${ps.map((p, k) => `<section class="pg${k === 0 ? ' first' : ''}">
+    ${k === 0 ? `<div class="intro"><div class="k">${num(i)} / ${num(series.length - 1)}</div><h1>${esc(title)}</h1>${L(s, 'texte') ? `<div class="tx">${paras(L(s, 'texte'))}</div>` : ''}</div>` : ''}
     <figure>${p.t === 'img'
       ? `<img src="${src(p.s)}" alt="${esc(title)}, ${k + 1} / ${ps.length}" ${k < 2 ? '' : 'loading="lazy"'} decoding="async" data-next>`
       : `<video src="${src(p.s)}" muted loop playsinline preload="metadata" aria-label="${esc(title)}, ${t('video')}"></video>`}
@@ -187,7 +196,22 @@ function book(i){
     if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
   }), {threshold: .5});
   main.querySelectorAll('video').forEach(v => io.observe(v));
+  fit();
+  main.querySelectorAll('.first img').forEach(im => im.addEventListener('load', fit));
 }
+
+// Taille de la première photo sur téléphone : la place qui reste sous le titre
+function fit(){
+  main.querySelectorAll('.pg.first').forEach(pg => {
+    const intro = pg.querySelector('.intro'), m = pg.querySelector('img,video'), cap = pg.querySelector('figcaption');
+    if (!m) return;
+    if (getComputedStyle(intro).display === 'none') { m.style.maxHeight = ''; return; }
+    const cs = getComputedStyle(pg);
+    const avail = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - intro.offsetHeight - 16 - (cap ? cap.offsetHeight + 10 : 0);
+    m.style.maxHeight = Math.max(140, Math.floor(avail)) + 'px';
+  });
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 120); });
 
 main.addEventListener('click', e => {
   if (e.target.closest('[data-next]')) { step(1); return; }
@@ -201,11 +225,11 @@ main.addEventListener('click', e => {
 });
 
 /* ---------- Une photo par geste ---------- */
-const pgs = () => [...main.querySelectorAll('.pg')];
+const pgs = () => [...main.querySelectorAll('.pg')].filter(p => p.offsetHeight > 0);
 function current(){
   const ps = pgs(); if (!ps.length) return 0;
   const h = ps[0].offsetHeight || 1;
-  return Math.max(0, Math.min(ps.length - 1, Math.round(scrollY / h)));
+  return Math.max(0, Math.min(ps.length - 1, Math.round((scrollY + $('#bar').offsetHeight - ps[0].offsetTop) / h)));
 }
 function go(i){
   const ps = pgs(); if (!ps.length) return;
