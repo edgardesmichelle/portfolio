@@ -60,13 +60,15 @@ figure video{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) 
 @media (hover:hover){figure img{cursor:pointer}}
 figcaption{display:flex;gap:24px;width:100%;max-width:1200px}
 figcaption .n{flex:none}
-.end{place-items:center start}
-.end a.nx{display:block;margin:0 0 1em}
-.pg.first{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:20px}
+.pg.first,.pg.last{display:flex;flex-direction:column;align-items:stretch}
+.pg.last{justify-content:center}
+.pg.first{justify-content:flex-start;padding-top:20px}
+.outro{margin-top:18px}
 .intro{margin-bottom:18px}
 .intro .tx{padding-top:10px}
 .intro .tx p{margin:0 0 .6em}
 .intro .tx p:last-child{margin:0}
+.last figure{flex:0 1 auto;min-height:0;height:auto;justify-content:center}
 .first figure{flex:1;min-height:0;height:auto;justify-content:center}
 
 /* Info */
@@ -151,37 +153,34 @@ function book(i){
   const s = series[i], ps = pages(s), nx = series[(i + 1) % series.length];
   const title = L(s, 'titre');
   const head = `<h1>${esc(title)}</h1>${L(s, 'texte') ? `<div class="tx">${paras(L(s, 'texte'))}</div>` : ''}`;
+  // Texte de fin, juste sous la dernière photo
+  const outro = series.length > 1 ? `<div class="outro">${t('next')}${lang === 'fr' ? ' : ' : ': '}<a href="#${nx.id}">${esc(L(nx, 'titre'))}</a><br><a href="#">${t('back')}</a></div>` : '';
   html.classList.add('book');
   $('#peek').classList.remove('on');
   main.innerHTML = `
-  ${ps.map((p, k) => `<section class="pg${k === 0 ? ' first' : ''}">
+  ${ps.map((p, k) => `<section class="pg${k === 0 ? ' first' : ''}${k === ps.length - 1 && outro ? ' last' : ''}">
     ${k === 0 ? `<div class="intro">${head}</div>` : ''}
     <figure>${p.t === 'img'
       ? `<img src="${src(p.s)}" alt="${esc(p.c || title)}" ${k < 2 ? '' : 'loading="lazy"'} decoding="async" data-next>`
       : `<video src="${src(p.s)}" muted loop playsinline preload="metadata" aria-label="${esc(title)}, ${t('video')}"></video>`}
       ${p.t === 'vid' ? `<figcaption><button class="snd" aria-pressed="false">${t('soundOn')}</button></figcaption>` : ''}
-    </figure></section>`).join('')}
-  ${series.length > 1 ? `<section class="pg end"><div>
-    <div>${t('next')}</div>
-    <a class="nx" href="#${nx.id}">${esc(L(nx, 'titre'))}</a>
-    <a href="#">${t('back')}</a>
-  </div></section>` : ''}`;
+    </figure>${k === ps.length - 1 ? outro : ''}</section>`).join('')}`;
   if (io) io.disconnect();
   io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
   }), {threshold: .5});
   main.querySelectorAll('video').forEach(v => io.observe(v));
   fit();
-  main.querySelectorAll('.first img').forEach(im => im.addEventListener('load', fit));
+  main.querySelectorAll('.first img, .last img').forEach(im => im.addEventListener('load', fit));
 }
 
-// Sur téléphone, la première photo prend la place qui reste sous le titre et le texte
+// La première et la dernière photo prennent la place qui reste autour du titre et du texte de fin
 function fit(){
-  main.querySelectorAll('.pg.first').forEach(pg => {
-    const intro = pg.querySelector('.intro'), m = pg.querySelector('img,video'), cap = pg.querySelector('figcaption');
+  main.querySelectorAll('.pg.first, .pg.last').forEach(pg => {
+    const intro = pg.querySelector('.intro'), outro = pg.querySelector('.outro'), m = pg.querySelector('img,video'), cap = pg.querySelector('figcaption');
     if (!m) return;
     const cs = getComputedStyle(pg);
-    const avail = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - intro.offsetHeight - 18 - (cap ? cap.offsetHeight + 12 : 0);
+    const avail = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (intro ? intro.offsetHeight + 18 : 0) - (outro ? outro.offsetHeight + 18 : 0) - (cap ? cap.offsetHeight + 12 : 0);
     m.style.maxHeight = Math.max(140, Math.floor(avail)) + 'px';
   });
 }
