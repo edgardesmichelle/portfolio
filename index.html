@@ -72,7 +72,9 @@ figcaption .n{flex:none}
 .first figure{flex:1;min-height:0;height:auto;justify-content:center}
 
 /* Info */
-#inf{padding:28px var(--pad) 80px;max-width:760px}
+#inf{padding:28px var(--pad) 140px;max-width:760px}
+#inf .legal{opacity:.25}
+#inf .me{position:fixed;left:max(var(--pad),env(safe-area-inset-left));bottom:max(var(--pad),env(safe-area-inset-bottom));width:44px;height:auto;display:block}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 24px;margin-bottom:2.2em}
 .row h2{font:inherit;margin:0}
 .row a{overflow-wrap:anywhere}
@@ -144,7 +146,8 @@ function info(){
   main.innerHTML = `<section id="inf">
     <div class="row"><div></div><div>${paras(L(d, 'bio'))}</div></div>
     <div class="row"><h2>${t('contact')}</h2><div>${contact}</div></div>
-    ${L(d, 'mentions_legales') ? `<div class="row"><h2>${t('legal')}</h2><div>${paras(L(d, 'mentions_legales'))}${d.mise_a_jour ? `<p>${t('maj')} ${esc(d.mise_a_jour)}</p>` : ''}</div></div>` : ''}
+    ${L(d, 'mentions_legales') ? `<div class="row legal"><h2>${t('legal')}</h2><div>${paras(L(d, 'mentions_legales'))}${d.mise_a_jour ? `<p>${t('maj')} ${esc(d.mise_a_jour)}</p>` : ''}</div></div>` : ''}
+    ${d.photo ? `<img class="me" src="${src(d.photo)}" alt="${esc(d.nom || 'Edgar Desmichelle')}">` : ''}
   </section>`;
 }
 
