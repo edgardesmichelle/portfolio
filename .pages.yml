@@ -85,6 +85,10 @@ content:
       label: Bio (EN)
       type: text
       description: Version anglaise. Laisse vide pour reprendre le français.
+    - name: photo
+      label: Photo de toi (page Info)
+      type: image
+      description: Petite photo affichée en bas à gauche de la page Info. Laisse vide pour ne rien afficher.
     - name: email
       label: Email
       type: string
