@@ -97,7 +97,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const lines = s => esc(s).replace(/\n/g, '<br>');
 const paras = s => String(s ?? '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${lines(p)}</p>`).join('');
 const src = p => esc('/' + String(p || '').replace(/^\//, ''));
-const slug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'serie';
+// Adresse d'une série : le titre en minuscules, sans accents, espaces ni ponctuation (ex. « Dans le bain » → danslebain)
+const slug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'serie';
 const main = $('#main');
 const html = document.documentElement;
 
@@ -262,7 +263,9 @@ if (location.hash.length > 1) history.replaceState(null, '', '/' + location.hash
 function render(){
   let id = pathId();
   shown = id;
-  const i = series.findIndex(s => s.id === id);
+  let i = series.findIndex(s => s.id === id);
+  // Les anciens liens avec tirets (dans-le-bain) mènent à la nouvelle adresse (danslebain)
+  if (i < 0 && id) { const alt = id.toLowerCase().replace(/[^a-z0-9]+/g, ''); i = series.findIndex(s => s.id === alt); if (i >= 0) { id = alt; shown = alt; history.replaceState(null, '', '/' + alt); } }
   if (id && id !== 'info' && i < 0) { history.replaceState(null, '', '/'); id = ''; shown = ''; }
   const name = (data.infos && data.infos.nom) || 'Edgar Desmichelle';
   $('#nom').textContent = name;
@@ -306,7 +309,7 @@ fetch('/content.json', {cache: 'no-cache'})
     series = (Array.isArray(c.series) ? c.series : []).map(s => {
       const photos = Array.isArray(s.photos) ? s.photos.filter(p => p && p.image)
         : (Array.isArray(s.images) ? s.images.filter(Boolean).map(x => ({image: x, legende: ''})) : []);
-      let id = slug(s.titre_en || s.titre); used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += '-' + used[id];
+      let id = slug(s.titre_en || s.titre); used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += used[id];
       return {...s, id, photos, video: s.video || ''};
     }).filter(s => s.photos.length || s.video);
     render();
