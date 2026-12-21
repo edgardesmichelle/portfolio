@@ -81,9 +81,9 @@ figcaption .n{flex:none}
 </head>
 <body>
 <header id="bar">
-  <a href="./" id="nom" data-home>Edgar Desmichelle</a>
+  <a href="/" id="nom" data-nav>Edgar Desmichelle</a>
   <nav>
-    <a href="#info">Info</a>
+    <a href="/info" data-nav>Info</a>
     <a href="#" id="lang" role="button"></a>
   </nav>
 </header>
@@ -96,7 +96,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines = s => esc(s).replace(/\n/g, '<br>');
 const paras = s => String(s ?? '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${lines(p)}</p>`).join('');
-const src = p => esc(String(p || '').replace(/^\//, ''));
+const src = p => esc('/' + String(p || '').replace(/^\//, ''));
 const slug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'serie';
 const main = $('#main');
 const html = document.documentElement;
@@ -118,7 +118,7 @@ const pages = s => [...s.photos.map(p => ({t: 'img', s: p.image, c: L(p, 'legend
 /* ---------- Sommaire ---------- */
 function home(){
   html.classList.remove('book');
-  main.innerHTML = `<section id="som"><ol>${series.map((s, i) => `<li><a href="#${s.id}" data-i="${i}">${esc(L(s, 'titre'))}</a></li>`).join('')}</ol></section>`;
+  main.innerHTML = `<section id="som"><ol>${series.map((s, i) => `<li><a href="/${s.id}" data-nav data-i="${i}">${esc(L(s, 'titre'))}</a></li>`).join('')}</ol></section>`;
   const peek = $('#peek');
   main.querySelectorAll('#som a').forEach(a => {
     a.addEventListener('mouseenter', () => {
@@ -154,7 +154,7 @@ function book(i){
   const title = L(s, 'titre');
   const head = `<h1>${esc(title)}</h1>${L(s, 'texte') ? `<div class="tx">${paras(L(s, 'texte'))}</div>` : ''}`;
   // Texte de fin, juste sous la dernière photo
-  const outro = series.length > 1 ? `<div class="outro">${t('next')}${lang === 'fr' ? ' : ' : ': '}<a href="#${nx.id}">${esc(L(nx, 'titre'))}</a><br><a href="./" data-home>${t('back')}</a></div>` : '';
+  const outro = series.length > 1 ? `<div class="outro">${t('next')}${lang === 'fr' ? ' : ' : ': '}<a href="/${nx.id}" data-nav>${esc(L(nx, 'titre'))}</a><br><a href="/" data-nav>${t('back')}</a></div>` : '';
   html.classList.add('book');
   $('#peek').classList.remove('on');
   main.innerHTML = `
@@ -247,33 +247,37 @@ addEventListener('wheel', e => {
 }, {passive: false});
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (location.hash) goHome(); return; }
+  if (e.key === 'Escape') { if (pathId()) nav('/'); return; }
   if (!html.classList.contains('book') || zoomed()) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
   if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
 
 /* ---------- Navigation ---------- */
+// Adresses propres : edgardesmichelle.com/info, edgardesmichelle.com/sketches…
+// (GitHub Pages renvoie 404.html, copie de cette page, pour toute adresse qui n'est pas un fichier)
+const pathId = () => decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ''));
+// Les anciens liens en « /#sketches » restent valables
+if (location.hash.length > 1) history.replaceState(null, '', '/' + location.hash.slice(1));
 function render(){
-  shown = location.hash;
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id = pathId();
+  shown = id;
   const i = series.findIndex(s => s.id === id);
+  if (id && id !== 'info' && i < 0) { history.replaceState(null, '', '/'); id = ''; shown = ''; }
   const name = (data.infos && data.infos.nom) || 'Edgar Desmichelle';
   $('#nom').textContent = name;
   if (id === 'info') { info(); document.title = `Info — ${name}`; }
   else if (i >= 0) { book(i); document.title = `${L(series[i], 'titre')} — ${name}`; }
   else { home(); document.title = name; }
 }
-// Retour à l'accueil sans « /# » à la fin de l'adresse
-function goHome(){ history.pushState(null, '', location.pathname); render(); scrollTo(0, 0); }
+function nav(path){ history.pushState(null, '', path); render(); scrollTo(0, 0); }
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-home]');
-  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault(); goHome();
+  const a = e.target.closest('a[data-nav]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  if (a.getAttribute('href') !== location.pathname) nav(a.getAttribute('href'));
 });
-const onNav = () => { if (location.hash === shown) return; render(); scrollTo(0, 0); };
-addEventListener('hashchange', onNav);
-addEventListener('popstate', onNav);
+addEventListener('popstate', () => { if (pathId() === shown) return; render(); scrollTo(0, 0); });
 
 function applyLang(){
   html.lang = lang;
@@ -294,7 +298,7 @@ $('#lang').addEventListener('click', e => {
 applyLang();
 
 /* ---------- Chargement ---------- */
-fetch('content.json', {cache: 'no-cache'})
+fetch('/content.json', {cache: 'no-cache'})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(c => {
     data = c;
