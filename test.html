@@ -17,8 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{color-scheme:only light;--bar:52px;--pad:20px;--pg:calc(100svh - var(--bar))}
-@supports (height:100dvh){:root{--pg:calc(100dvh - var(--bar))}}
+/* Hauteur d'écran fixe (svh) : la barre d'adresse du téléphone qui apparaît / disparaît ne fait plus bouger les pages */
+:root{color-scheme:only light;--bar:52px;--pad:20px;--pg:calc(100vh - var(--bar))}
+@supports (height:100svh){:root{--pg:calc(100svh - var(--bar))}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--bar)}
 body{margin:0;background:#fff;color:#000;font:17px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -184,7 +185,14 @@ function fit(){
     m.style.maxHeight = Math.max(140, Math.floor(avail)) + 'px';
   });
 }
-let fitT; addEventListener('resize', () => { if (zoomed()) return; clearTimeout(fitT); fitT = setTimeout(fit, 120); });
+// On ne recalcule qu'en cas de vrai changement de taille (rotation, fenêtre redimensionnée), pas quand la barre d'adresse bouge
+let fitT, lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => {
+  if (zoomed()) return;
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 150) return;
+  lastW = innerWidth; lastH = innerHeight;
+  clearTimeout(fitT); fitT = setTimeout(fit, 120);
+});
 
 main.addEventListener('click', e => {
   if (e.target.closest('[data-next]')) { if (mouse && !zoomed()) step(1); return; }
