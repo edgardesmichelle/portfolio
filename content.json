@@ -231,17 +231,17 @@
       "texte_en": "Two or three lines about the series.",
       "photos": [
         {
+          "image": "/images/recherches-03.jpg",
+          "legende": "",
+          "legende_en": ""
+        },
+        {
           "image": "/images/recherches-01.jpg",
           "legende": "",
           "legende_en": ""
         },
         {
           "image": "/images/recherches-02.jpg",
-          "legende": "",
-          "legende_en": ""
-        },
-        {
-          "image": "/images/recherches-03.jpg",
           "legende": "",
           "legende_en": ""
         },
