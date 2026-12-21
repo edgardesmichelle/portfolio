@@ -211,12 +211,15 @@ function current(){
   const h = ps[0].offsetHeight || 1;
   return Math.max(0, Math.min(ps.length - 1, Math.round((scrollY + $('#bar').offsetHeight - ps[0].offsetTop) / h)));
 }
+let target = 0, targetT = 0;
 function go(i){
   const ps = pgs(); if (!ps.length) return;
   i = Math.max(0, Math.min(ps.length - 1, i));
+  target = i; targetT = performance.now();
   scrollTo({top: ps[i].offsetTop - $('#bar').offsetHeight, behavior: 'smooth'});
 }
-function step(d){ go(current() + d); }
+// Pendant le glissement vers une photo, on repart de la photo visée et non d'une position intermédiaire
+function step(d){ go((performance.now() - targetT < 700 ? target : current()) + d); }
 
 // Zoom : on laisse le navigateur zoomer et on suspend le passage d'une photo à l'autre
 const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -224,15 +227,23 @@ const vv = window.visualViewport;
 const zoomed = () => !!vv && vv.scale > 1.02;
 if (vv) vv.addEventListener('resize', () => html.classList.toggle('zoomed', zoomed()));
 
-let wheelLock = false, wheelQuiet;
+// Molette et trackpad : une photo par geste.
+// L'inertie du trackpad est ignorée, mais un nouveau geste lancé pendant cette inertie est bien pris en compte.
+let wheelLock = false, wheelQuiet, lastStep = 0, trough = Infinity, prev = 0;
 addEventListener('wheel', e => {
   if (e.ctrlKey || e.metaKey || zoomed() || !html.classList.contains('book')) return;
   e.preventDefault();
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  const a = Math.abs(dy), now = performance.now();
   clearTimeout(wheelQuiet);
-  wheelQuiet = setTimeout(() => { wheelLock = false; }, 220);
-  if (wheelLock || Math.abs(e.deltaY) < 2) return;
-  wheelLock = true;
-  step(e.deltaY > 0 ? 1 : -1);
+  wheelQuiet = setTimeout(() => { wheelLock = false; trough = Infinity; prev = 0; }, 180);
+  // Un nouveau geste se reconnaît à une poussée qui remonte nettement après le creux de l'inertie
+  const rising = a > prev && a >= trough * 2 + 6;
+  trough = Math.min(trough, a); prev = a;
+  if (a < 3) return;
+  if (wheelLock && !(rising && now - lastStep > 450)) return;
+  wheelLock = true; lastStep = now; trough = a;
+  step(dy > 0 ? 1 : -1);
 }, {passive: false});
 
 document.addEventListener('keydown', e => {
