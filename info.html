@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<title>Info — Edgar Desmichelle</title>
+<meta name="claude:search" content="Site portfolio de photographe pensé comme un livre photo, sans style graphique : fond blanc, texte noir, aucun trait ni gris. Un sommaire en texte liste les séries ; chaque série s'ouvre sur son titre et son texte puis montre une photo par page avec sa légende, chaque geste de défilement passant à la photo suivante. Une page Info donne la bio et le contact. Bilingue français / anglais.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Edgar Desmichelle">
+<meta property="og:title" content="Edgar Desmichelle">
+<meta property="og:url" content="https://edgardesmichelle.com/info">
+<meta property="og:image" content="https://edgardesmichelle.com/images/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://edgardesmichelle.com/info">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/qiz4qpd.css">
+<style>
+/* Hauteur d'écran fixe (svh) : la barre d'adresse du téléphone qui apparaît / disparaît ne fait plus bouger les pages */
+:root{color-scheme:only light;--bar:52px;--pad:20px;--pg:calc(100vh - var(--bar))}
+@supports (height:100svh){:root{--pg:calc(100svh - var(--bar))}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--bar)}
+body{margin:0;background:#fff;color:#000;font:17px/1.4 "neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:#000;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+button{font:inherit;color:#000;background:none;border:0;padding:0;cursor:pointer}
+button:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+button:focus-visible,a:focus-visible{outline:1px solid #000;outline-offset:3px}
+p{margin:0 0 1em}
+html.book{scroll-snap-type:y mandatory}
+html.book.zoomed{scroll-snap-type:none}
+@media (max-width:600px){:root{--pad:16px;--bar:48px}body{font-size:16px}}
+
+/* Barre du haut */
+#bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--bar);padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));background:#fff}
+#bar nav{display:flex;align-items:center;gap:24px}
+main{padding-top:var(--bar)}
+#msg{padding:var(--pad)}
+
+/* Sommaire */
+#som{padding:28px var(--pad) 80px}
+#som ol{list-style:none;margin:0;padding:0}
+#som li{margin:0}
+#peek{position:fixed;right:var(--pad);bottom:var(--pad);width:min(26vw,340px);z-index:5;pointer-events:none;display:none}
+#peek.on{display:block}
+#peek img,#peek video{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;object-position:right bottom}
+@media (hover:none),(max-width:820px){#peek{display:none!important}}
+@media (hover:hover) and (min-width:821px){#som{padding-right:calc(min(26vw,340px) + 48px)}}
+
+/* Série : une page par photo */
+.pg{height:var(--pg);scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:16px var(--pad) 18px;overflow:hidden}
+h1{font:inherit;margin:0 0 10px}
+.tx{max-width:620px;padding-top:14px;border-top:1px solid #000}
+.tx p:last-child{margin:0}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;height:100%;justify-content:center}
+figure img{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) - 34px);width:auto;height:auto;min-height:0}
+figure video{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) - 80px);width:auto;height:auto;min-height:0}
+@media (hover:hover){figure img{cursor:pointer}}
+figcaption{display:flex;gap:24px;width:100%;max-width:1200px}
+figcaption .n{flex:none}
+.pg.first,.pg.last{display:flex;flex-direction:column;align-items:stretch}
+.pg.last{justify-content:center}
+.pg.first{justify-content:flex-start;padding-top:20px}
+.outro{margin-top:18px}
+.intro{margin-bottom:18px}
+.intro .tx{padding-top:10px}
+.intro .tx p{margin:0 0 .6em}
+.intro .tx p:last-child{margin:0}
+.last figure{flex:0 1 auto;min-height:0;height:auto;justify-content:center}
+.first figure{flex:1;min-height:0;height:auto;justify-content:center}
+
+/* Info */
+#inf{padding:28px var(--pad) 60px;max-width:600px}
+#inf .blk{margin-bottom:2.2em}
+#inf .blk a{overflow-wrap:anywhere}
+#inf .legal{opacity:.25}
+#inf .me{display:block;width:44px;height:auto}
+</style>
+</head>
+<body>
+<header id="bar">
+  <a href="/" id="nom" data-nav>Edgar Desmichelle</a>
+  <nav>
+    <a href="/info" data-nav>Info</a>
+    <a href="#" id="lang" role="button"></a>
+  </nav>
+</header>
+<main id="main"><p id="msg">Chargement…</p></main>
+<div id="peek" aria-hidden="true"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines = s => esc(s).replace(/\n/g, '<br>');
+const paras = s => String(s ?? '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${lines(p)}</p>`).join('');
+const src = p => esc('/' + String(p || '').replace(/^\//, ''));
+// Adresse d'une série : le titre en minuscules, sans accents, espaces ni ponctuation (ex. « Dans le bain » → danslebain)
+const slug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'serie';
+const main = $('#main');
+const html = document.documentElement;
+
+/* ---------- Langue ---------- */
+const T = {
+  fr: {other: 'English', video: 'Vidéo', next: 'Série suivante', back: 'Retour au sommaire', soundOn: 'Son', soundOff: 'Couper le son', bio: 'Bio', contact: 'Contact', legal: 'Mentions légales', maj: 'Mis à jour le', fail: "Le contenu n'a pas pu être chargé."},
+  en: {other: 'Français', video: 'Video', next: 'Next series', back: 'Back to contents', soundOn: 'Sound', soundOff: 'Mute', bio: 'Bio', contact: 'Contact', legal: 'Legal notice', maj: 'Updated', fail: 'The content could not be loaded.'}
+};
+let lang = '';
+try { lang = localStorage.getItem('lang') || ''; } catch (e) {}
+if (lang !== 'fr' && lang !== 'en') lang = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+const t = k => T[lang][k];
+const L = (o, k) => (lang === 'en' && o && o[k + '_en']) ? o[k + '_en'] : (o ? o[k] : '');
+
+let data = null, series = [], shown = null;
+const pages = s => [...s.photos.map(p => ({t: 'img', s: p.image, c: L(p, 'legende')})), ...(s.video ? [{t: 'vid', s: s.video, c: L(s, 'video_legende')}] : [])];
+
+/* ---------- Sommaire ---------- */
+function home(){
+  html.classList.remove('book');
+  main.innerHTML = `<section id="som"><ol>${series.map((s, i) => `<li><a href="/${s.id}" data-nav data-i="${i}">${esc(L(s, 'titre'))}</a></li>`).join('')}</ol></section>`;
+  const peek = $('#peek');
+  main.querySelectorAll('#som a').forEach(a => {
+    a.addEventListener('mouseenter', () => {
+      const f = pages(series[+a.dataset.i])[0];
+      if (!f) return;
+      peek.innerHTML = f.t === 'img' ? `<img src="${src(f.s)}" alt="">` : `<video src="${src(f.s)}" muted autoplay loop playsinline></video>`;
+      peek.classList.add('on');
+    });
+    a.addEventListener('mouseleave', () => peek.classList.remove('on'));
+  });
+}
+
+/* ---------- Info ---------- */
+function info(){
+  html.classList.remove('book');
+  const d = data.infos || {};
+  const ig = String(d.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '');
+  const contact = [
+    d.email ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : '',
+    ig ? `<a href="https://instagram.com/${encodeURIComponent(ig)}">Instagram @${esc(ig)}</a>` : ''
+  ].filter(Boolean).join('<br>');
+  main.innerHTML = `<section id="inf">
+    <div class="blk">${paras(L(d, 'bio'))}</div>
+    <div class="blk">${contact}</div>
+    ${L(d, 'mentions_legales') ? `<div class="blk legal">${paras(L(d, 'mentions_legales'))}${d.mise_a_jour ? `<p>${t('maj')} ${esc(d.mise_a_jour)}</p>` : ''}</div>` : ''}
+    ${d.photo ? `<img class="me" src="${src(d.photo)}" alt="${esc(d.nom || 'Edgar Desmichelle')}">` : ''}
+  </section>`;
+}
+
+/* ---------- Série ---------- */
+let io;
+function book(i){
+  const s = series[i], ps = pages(s), nx = series[(i + 1) % series.length];
+  const title = L(s, 'titre');
+  const head = `<h1>${esc(title)}</h1>${L(s, 'texte') ? `<div class="tx">${paras(L(s, 'texte'))}</div>` : ''}`;
+  // Texte de fin, juste sous la dernière photo
+  const outro = series.length > 1 ? `<div class="outro">${t('next')}${lang === 'fr' ? ' : ' : ': '}<a href="/${nx.id}" data-nav>${esc(L(nx, 'titre'))}</a><br><a href="/" data-nav>${t('back')}</a></div>` : '';
+  html.classList.add('book');
+  $('#peek').classList.remove('on');
+  main.innerHTML = `
+  ${ps.map((p, k) => `<section class="pg${k === 0 ? ' first' : ''}${k === ps.length - 1 && outro ? ' last' : ''}">
+    ${k === 0 ? `<div class="intro">${head}</div>` : ''}
+    <figure>${p.t === 'img'
+      ? `<img src="${src(p.s)}" alt="${esc(p.c || title)}" ${k < 2 ? '' : 'loading="lazy"'} decoding="async" data-next>`
+      : `<video src="${src(p.s)}" muted loop playsinline preload="metadata" aria-label="${esc(title)}, ${t('video')}"></video>`}
+      ${p.t === 'vid' ? `<figcaption><button class="snd" aria-pressed="false">${t('soundOn')}</button></figcaption>` : ''}
+    </figure>${k === ps.length - 1 ? outro : ''}</section>`).join('')}`;
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), {threshold: .5});
+  main.querySelectorAll('video').forEach(v => io.observe(v));
+  fit();
+  main.querySelectorAll('.first img, .last img').forEach(im => im.addEventListener('load', fit));
+}
+
+// La première et la dernière photo prennent la place qui reste autour du titre et du texte de fin
+function fit(){
+  main.querySelectorAll('.pg.first, .pg.last').forEach(pg => {
+    const intro = pg.querySelector('.intro'), outro = pg.querySelector('.outro'), m = pg.querySelector('img,video'), cap = pg.querySelector('figcaption');
+    if (!m) return;
+    const cs = getComputedStyle(pg);
+    const avail = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (intro ? intro.offsetHeight + 18 : 0) - (outro ? outro.offsetHeight + 18 : 0) - (cap ? cap.offsetHeight + 12 : 0);
+    m.style.maxHeight = Math.max(140, Math.floor(avail)) + 'px';
+  });
+}
+// On ne recalcule qu'en cas de vrai changement de taille (rotation, fenêtre redimensionnée), pas quand la barre d'adresse bouge
+let fitT, lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => {
+  if (zoomed()) return;
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 150) return;
+  lastW = innerWidth; lastH = innerHeight;
+  clearTimeout(fitT); fitT = setTimeout(fit, 120);
+});
+
+main.addEventListener('click', e => {
+  if (e.target.closest('[data-next]')) { if (mouse && !zoomed()) step(1); return; }
+  const b = e.target.closest('.snd');
+  if (b) {
+    const v = b.closest('figure').querySelector('video');
+    v.muted = !v.muted; b.setAttribute('aria-pressed', !v.muted);
+    b.textContent = v.muted ? t('soundOn') : t('soundOff');
+    if (v.paused) v.play().catch(() => {});
+  }
+});
+
+/* ---------- Une photo par geste ---------- */
+const pgs = () => [...main.querySelectorAll('.pg')].filter(p => p.offsetHeight > 0);
+function current(){
+  const ps = pgs(); if (!ps.length) return 0;
+  const h = ps[0].offsetHeight || 1;
+  return Math.max(0, Math.min(ps.length - 1, Math.round((scrollY + $('#bar').offsetHeight - ps[0].offsetTop) / h)));
+}
+let target = 0, targetT = 0;
+function go(i){
+  const ps = pgs(); if (!ps.length) return;
+  i = Math.max(0, Math.min(ps.length - 1, i));
+  target = i; targetT = performance.now();
+  scrollTo({top: ps[i].offsetTop - $('#bar').offsetHeight, behavior: 'smooth'});
+}
+// Pendant le glissement vers une photo, on repart de la photo visée et non d'une position intermédiaire
+function step(d){ go((performance.now() - targetT < 700 ? target : current()) + d); }
+
+// Zoom : on laisse le navigateur zoomer et on suspend le passage d'une photo à l'autre
+const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const vv = window.visualViewport;
+const zoomed = () => !!vv && vv.scale > 1.02;
+if (vv) vv.addEventListener('resize', () => html.classList.toggle('zoomed', zoomed()));
+
+// Molette et trackpad : une photo par geste.
+// L'inertie du trackpad est ignorée, mais un nouveau geste lancé pendant cette inertie est bien pris en compte.
+let wheelLock = false, wheelQuiet, lastStep = 0, trough = Infinity, prev = 0;
+addEventListener('wheel', e => {
+  if (e.ctrlKey || e.metaKey || zoomed() || !html.classList.contains('book')) return;
+  e.preventDefault();
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  const a = Math.abs(dy), now = performance.now();
+  clearTimeout(wheelQuiet);
+  wheelQuiet = setTimeout(() => { wheelLock = false; trough = Infinity; prev = 0; }, 180);
+  // Un nouveau geste se reconnaît à une poussée qui remonte nettement après le creux de l'inertie
+  const rising = a > prev && a >= trough * 2 + 6;
+  trough = Math.min(trough, a); prev = a;
+  if (a < 3) return;
+  if (wheelLock && !(rising && now - lastStep > 450)) return;
+  wheelLock = true; lastStep = now; trough = a;
+  step(dy > 0 ? 1 : -1);
+}, {passive: false});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (pathId()) nav('/'); return; }
+  if (!html.classList.contains('book') || zoomed()) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
+});
+
+/* ---------- Navigation ---------- */
+// Adresses propres : edgardesmichelle.com/info, edgardesmichelle.com/sketches…
+// (GitHub Pages renvoie 404.html, copie de cette page, pour toute adresse qui n'est pas un fichier)
+const pathId = () => decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ''));
+// Les anciens liens en « /#sketches » restent valables
+if (location.hash.length > 1) history.replaceState(null, '', '/' + location.hash.slice(1));
+function render(){
+  let id = pathId();
+  shown = id;
+  let i = series.findIndex(s => s.id === id);
+  // Les anciens liens avec tirets (dans-le-bain) mènent à la nouvelle adresse (danslebain)
+  if (i < 0 && id) { const alt = id.toLowerCase().replace(/[^a-z0-9]+/g, ''); i = series.findIndex(s => s.id === alt); if (i >= 0) { id = alt; shown = alt; history.replaceState(null, '', '/' + alt); } }
+  if (id && id !== 'info' && i < 0) { history.replaceState(null, '', '/'); id = ''; shown = ''; }
+  const name = (data.infos && data.infos.nom) || 'Edgar Desmichelle';
+  $('#nom').textContent = name;
+  if (id === 'info') { info(); document.title = `Info — ${name}`; }
+  else if (i >= 0) { book(i); document.title = `${L(series[i], 'titre')} — ${name}`; }
+  else { home(); document.title = name; }
+}
+function nav(path){ history.pushState(null, '', path); render(); scrollTo(0, 0); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-nav]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  if (a.getAttribute('href') !== location.pathname) nav(a.getAttribute('href'));
+});
+addEventListener('popstate', () => { if (pathId() === shown) return; render(); scrollTo(0, 0); });
+
+function applyLang(){
+  html.lang = lang;
+  $('#lang').textContent = t('other');
+  $('#lang').lang = lang === 'fr' ? 'en' : 'fr';
+  if (!data) return;
+  // Rester sur la même photo en changeant de langue
+  const keep = html.classList.contains('book') ? current() : -1;
+  render();
+  if (keep > 0) { const ps = pgs(); if (ps[keep]) scrollTo(0, ps[keep].offsetTop - $('#bar').offsetHeight); }
+}
+$('#lang').addEventListener('click', e => {
+  e.preventDefault();
+  lang = lang === 'fr' ? 'en' : 'fr';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  applyLang();
+});
+applyLang();
+
+/* ---------- Chargement ---------- */
+fetch('/content.json', {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(c => {
+    data = c;
+    const used = {};
+    series = (Array.isArray(c.series) ? c.series : []).map(s => {
+      const photos = Array.isArray(s.photos) ? s.photos.filter(p => p && p.image)
+        : (Array.isArray(s.images) ? s.images.filter(Boolean).map(x => ({image: x, legende: ''})) : []);
+      let id = slug(s.titre_en || s.titre); used[id] = (used[id] || 0) + 1; if (used[id] > 1) id += used[id];
+      return {...s, id, photos, video: s.video || ''};
+    }).filter(s => s.photos.length || s.video);
+    render();
+    scrollTo(0, 0);
+  })
+  .catch(() => { main.innerHTML = `<p id="msg">${t('fail')}</p>`; });
+}
+</script>
+</body>
+</html>
