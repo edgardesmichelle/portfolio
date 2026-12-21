@@ -31,14 +31,15 @@ p{margin:0 0 1.05em}
 #lang{display:flex;gap:8px}
 #lang button{color:var(--mute)}
 #lang button[aria-pressed=true]{color:var(--ink)}
-#idx{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,210px);column-gap:var(--gap);align-content:start}
-#idx li{padding-right:6px}
+#idx{display:flex;flex-wrap:wrap;gap:0 var(--gap);align-items:flex-start}
+#idx .c{display:flex;flex-direction:column;width:210px}
 #desc{color:var(--ink)}
 #desc p:last-child{margin:0}
 @media (max-width:760px){
   #top{grid-template-columns:auto minmax(0,1fr);row-gap:14px}
   #nom{white-space:nowrap}
-  #idx{grid-template-rows:none;grid-auto-flow:row}
+  #idx{display:block}
+  #idx .c{width:auto}
   #desc{grid-column:1/-1}
 }
 </style>
@@ -52,7 +53,7 @@ p{margin:0 0 1.05em}
       <button data-l="en" aria-pressed="false" lang="en">en</button>
     </span>
   </nav>
-  <ol id="idx" aria-label="Séries"></ol>
+  <nav id="idx" aria-label="Séries"></nav>
   <div id="desc"></div>
 </header>
 
@@ -117,7 +118,9 @@ new ResizeObserver(place).observe($('#top'));
 
 /* ---------- Menu ---------- */
 function menu(){
-  $('#idx').innerHTML = series.map((s, i) => `<li><a href="#${s.id}" data-i="${i}">${esc(L(s, 'titre'))}</a></li>`).join('');
+  const cols = [];
+  series.forEach((s, i) => { (cols[Math.floor(i / 4)] ||= []).push(`<a href="#${s.id}" data-i="${i}">${esc(L(s, 'titre'))}</a>`); });
+  $('#idx').innerHTML = cols.map(c => `<div class="c">${c.join('')}</div>`).join('');
   $('#idx').querySelectorAll('a').forEach(a => {
     a.addEventListener('mouseenter', () => { if (cur.s < 0 && !$('#info').classList.contains('on')) peek(+a.dataset.i); });
     a.addEventListener('mouseleave', () => { if (cur.s < 0) $('#view').innerHTML = ''; });
