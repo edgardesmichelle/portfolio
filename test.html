@@ -130,7 +130,7 @@ function info(){
     ig ? `<a href="https://instagram.com/${encodeURIComponent(ig)}">Instagram @${esc(ig)}</a>` : ''
   ].filter(Boolean).join('<br>');
   main.innerHTML = `<section id="inf">
-    <div class="row"><h2>${t('bio')}</h2><div>${paras(L(d, 'bio'))}</div></div>
+    <div class="row"><div></div><div>${paras(L(d, 'bio'))}</div></div>
     <div class="row"><h2>${t('contact')}</h2><div>${contact}</div></div>
     ${L(d, 'mentions_legales') ? `<div class="row"><h2>${t('legal')}</h2><div>${paras(L(d, 'mentions_legales'))}${d.mise_a_jour ? `<p>${t('maj')} ${esc(d.mise_a_jour)}</p>` : ''}</div></div>` : ''}
   </section>`;
