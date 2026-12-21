@@ -231,64 +231,54 @@
       "texte_en": "Two or three lines about the series.",
       "photos": [
         {
-          "image": "/images/exemple-01.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-01.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-02.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-02.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-03.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-03.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-04.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-04.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-05.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-05.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-06.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-06.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-07.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-07.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-08.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-08.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-09.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-09.jpg",
+          "legende": "",
+          "legende_en": ""
         },
         {
-          "image": "/images/exemple-01.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
-        },
-        {
-          "image": "/images/exemple-02.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
-        },
-        {
-          "image": "/images/exemple-03.svg",
-          "legende": "Numérique et argentique",
-          "legende_en": "Digital and film"
+          "image": "/images/recherches-10.jpg",
+          "legende": "",
+          "legende_en": ""
         }
       ],
       "video": "",
