@@ -46,7 +46,8 @@ h1{font:inherit;margin:0 0 10px}
 .tx{max-width:620px;padding-top:14px;border-top:1px solid #000}
 .tx p:last-child{margin:0}
 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;height:100%;justify-content:center}
-figure img,figure video{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) - 80px);width:auto;height:auto;min-height:0}
+figure img{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) - 34px);width:auto;height:auto;min-height:0}
+figure video{display:block;max-width:min(100%,1200px);max-height:calc(var(--pg) - 80px);width:auto;height:auto;min-height:0}
 @media (hover:hover){figure img{cursor:pointer}}
 figcaption{display:flex;gap:24px;width:100%;max-width:1200px}
 figcaption .n{flex:none}
@@ -149,9 +150,7 @@ function book(i){
     <figure>${p.t === 'img'
       ? `<img src="${src(p.s)}" alt="${esc(p.c || title)}" ${k < 2 ? '' : 'loading="lazy"'} decoding="async" data-next>`
       : `<video src="${src(p.s)}" muted loop playsinline preload="metadata" aria-label="${esc(title)}, ${t('video')}"></video>`}
-      <figcaption><span class="n">${k + 1}/${ps.length}</span>${p.t === 'vid'
-        ? `<span>${p.c ? esc(p.c) + ' ' : ''}<button class="snd" aria-pressed="false">${t('soundOn')}</button></span>`
-        : `<span>${esc(p.c)}</span>`}</figcaption>
+      ${p.t === 'vid' ? `<figcaption><button class="snd" aria-pressed="false">${t('soundOn')}</button></figcaption>` : ''}
     </figure></section>`).join('')}
   ${series.length > 1 ? `<section class="pg end"><div>
     <div>${t('next')}</div>
