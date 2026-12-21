@@ -81,7 +81,7 @@ figcaption .n{flex:none}
 </head>
 <body>
 <header id="bar">
-  <a href="#" id="nom">Edgar Desmichelle</a>
+  <a href="./" id="nom" data-home>Edgar Desmichelle</a>
   <nav>
     <a href="#info">Info</a>
     <a href="#" id="lang" role="button"></a>
@@ -112,7 +112,7 @@ if (lang !== 'fr' && lang !== 'en') lang = (navigator.language || 'fr').toLowerC
 const t = k => T[lang][k];
 const L = (o, k) => (lang === 'en' && o && o[k + '_en']) ? o[k + '_en'] : (o ? o[k] : '');
 
-let data = null, series = [];
+let data = null, series = [], shown = null;
 const pages = s => [...s.photos.map(p => ({t: 'img', s: p.image, c: L(p, 'legende')})), ...(s.video ? [{t: 'vid', s: s.video, c: L(s, 'video_legende')}] : [])];
 
 /* ---------- Sommaire ---------- */
@@ -154,7 +154,7 @@ function book(i){
   const title = L(s, 'titre');
   const head = `<h1>${esc(title)}</h1>${L(s, 'texte') ? `<div class="tx">${paras(L(s, 'texte'))}</div>` : ''}`;
   // Texte de fin, juste sous la dernière photo
-  const outro = series.length > 1 ? `<div class="outro">${t('next')}${lang === 'fr' ? ' : ' : ': '}<a href="#${nx.id}">${esc(L(nx, 'titre'))}</a><br><a href="#">${t('back')}</a></div>` : '';
+  const outro = series.length > 1 ? `<div class="outro">${t('next')}${lang === 'fr' ? ' : ' : ': '}<a href="#${nx.id}">${esc(L(nx, 'titre'))}</a><br><a href="./" data-home>${t('back')}</a></div>` : '';
   html.classList.add('book');
   $('#peek').classList.remove('on');
   main.innerHTML = `
@@ -247,7 +247,7 @@ addEventListener('wheel', e => {
 }, {passive: false});
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (location.hash) location.hash = ''; return; }
+  if (e.key === 'Escape') { if (location.hash) goHome(); return; }
   if (!html.classList.contains('book') || zoomed()) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
   if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
@@ -255,6 +255,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Navigation ---------- */
 function render(){
+  shown = location.hash;
   const id = decodeURIComponent(location.hash.slice(1));
   const i = series.findIndex(s => s.id === id);
   const name = (data.infos && data.infos.nom) || 'Edgar Desmichelle';
@@ -263,7 +264,16 @@ function render(){
   else if (i >= 0) { book(i); document.title = `${L(series[i], 'titre')} — ${name}`; }
   else { home(); document.title = name; }
 }
-addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+// Retour à l'accueil sans « /# » à la fin de l'adresse
+function goHome(){ history.pushState(null, '', location.pathname); render(); scrollTo(0, 0); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-home]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); goHome();
+});
+const onNav = () => { if (location.hash === shown) return; render(); scrollTo(0, 0); };
+addEventListener('hashchange', onNav);
+addEventListener('popstate', onNav);
 
 function applyLang(){
   html.lang = lang;
