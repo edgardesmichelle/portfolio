@@ -72,13 +72,11 @@ figcaption .n{flex:none}
 .first figure{flex:1;min-height:0;height:auto;justify-content:center}
 
 /* Info */
-#inf{padding:28px var(--pad) 140px;max-width:760px}
+#inf{padding:28px var(--pad) 60px;max-width:600px}
+#inf .blk{margin-bottom:2.2em}
+#inf .blk a{overflow-wrap:anywhere}
 #inf .legal{opacity:.25}
-#inf .me{position:fixed;left:max(var(--pad),env(safe-area-inset-left));bottom:max(var(--pad),env(safe-area-inset-bottom));width:44px;height:auto;display:block}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 24px;margin-bottom:2.2em}
-.row h2{font:inherit;margin:0}
-.row a{overflow-wrap:anywhere}
-@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+#inf .me{display:block;width:44px;height:auto}
 </style>
 </head>
 <body>
@@ -144,9 +142,9 @@ function info(){
     ig ? `<a href="https://instagram.com/${encodeURIComponent(ig)}">Instagram @${esc(ig)}</a>` : ''
   ].filter(Boolean).join('<br>');
   main.innerHTML = `<section id="inf">
-    <div class="row"><div></div><div>${paras(L(d, 'bio'))}</div></div>
-    <div class="row"><h2>${t('contact')}</h2><div>${contact}</div></div>
-    ${L(d, 'mentions_legales') ? `<div class="row legal"><h2>${t('legal')}</h2><div>${paras(L(d, 'mentions_legales'))}${d.mise_a_jour ? `<p>${t('maj')} ${esc(d.mise_a_jour)}</p>` : ''}</div></div>` : ''}
+    <div class="blk">${paras(L(d, 'bio'))}</div>
+    <div class="blk">${contact}</div>
+    ${L(d, 'mentions_legales') ? `<div class="blk legal">${paras(L(d, 'mentions_legales'))}${d.mise_a_jour ? `<p>${t('maj')} ${esc(d.mise_a_jour)}</p>` : ''}</div>` : ''}
     ${d.photo ? `<img class="me" src="${src(d.photo)}" alt="${esc(d.nom || 'Edgar Desmichelle')}">` : ''}
   </section>`;
 }
